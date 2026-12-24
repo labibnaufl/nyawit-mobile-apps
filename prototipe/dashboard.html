@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Beranda · Nyawit Mobile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/prototipe.css" />
+  <script src="assets/js/prototipe.js" defer></script>
+</head>
+<body data-nav="dashboard">
+  <div class="phone-shell">
+    <header class="appbar">
+      <img src="assets/img/Logo_HD.png" alt="NYAWIT" style="width:48px;height:48px;object-fit:contain" />
+      <div class="appbar-title">
+        <div class="t truncate">Stasiun Gambut A</div>
+        <div class="s truncate">Admin Lokasi · 1 stasiun</div>
+      </div>
+      <a class="avatar" href="profile.html" aria-label="Profil" style="background:var(--muted);color:var(--foreground)">RA</a>
+    </header>
+
+    <main class="page">
+      <div class="banner banner-warning" role="status">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0M2 8.5a15 15 0 0 1 20 0"/><path d="M12 20h.01M3 3l18 18"/></svg>
+        <div><strong>Mode Luring.</strong> Data terakhir diterima 12 menit lalu dan tetap dapat dibaca dari penyimpanan lokal lokal.</div>
+      </div>
+
+      <section class="cta-card" aria-label="Langkah berikutnya">
+        <div class="cc-meta">Perlu tindakan</div>
+        <div class="cc-name">2 alert tinggi menunggu penyelesaian</div>
+        <div class="cc-sub">Muka air melewati ambang atas pada Perangkat A2. Penyelesaian dapat disimpan luring dan terkirim saat daring.</div>
+        <a class="btn btn-block" href="alerts.html">Lihat Peringatan</a>
+      </section>
+
+      <h2 class="section-title">Ringkasan Stasiun</h2>
+      <div class="kpi-grid">
+        <div class="card">
+          <div class="row"><span class="icon-tile tint-success"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg></span><span class="caption">Perangkat aktif</span></div>
+          <div class="kpi-value" style="margin-top:10px">4<span class="muted" style="font-size:14px;font-weight:600"> / 5</span></div>
+          <div class="caption">1 device luring</div>
+        </div>
+        <div class="card">
+          <div class="row"><span class="icon-tile tint-danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17h.01"/></svg></span><span class="caption">Peringatan tinggi</span></div>
+          <div class="kpi-value" style="margin-top:10px">2</div>
+          <div class="caption">Butuh penyelesaian</div>
+        </div>
+        <div class="card">
+          <div class="row"><span class="icon-tile tint-info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="caption">Bacaan terakhir</span></div>
+          <div class="kpi-value" style="margin-top:10px">12<span class="muted" style="font-size:14px;font-weight:600"> mnt</span></div>
+          <div class="caption">Diperbarui 12 menit lalu</div>
+        </div>
+        <div class="card">
+          <div class="row"><span class="icon-tile tint-warning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="16" height="8" rx="2"/><path d="M22 11v2M6 11v2M10 11v2"/></svg></span><span class="caption">Baterai terendah</span></div>
+          <div class="kpi-value" style="margin-top:10px">18%</div>
+          <div class="caption">Perangkat A4</div>
+        </div>
+      </div>
+
+      <h2 class="section-title">Grafik Terkini</h2>
+      <section class="card chart-card" aria-label="Grafik kelembaban tanah">
+        <div class="chart-head">
+          <div class="row grow">
+            <span class="icon-tile tint-success" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"/></svg></span>
+            <div>
+              <div class="chart-title" id="chartMetricLabel">Kelembaban Tanah</div>
+              <div class="caption">Diperbarui 12 menit lalu · Raw 30 hari</div>
+            </div>
+          </div>
+          <span class="badge badge-success"><span>Penyimpanan lokal</span></span>
+        </div>
+
+        <div class="segmented" data-segmented data-label-target="chartMetricLabel" aria-label="Pilih metrik" style="margin-bottom:10px">
+          <button type="button" class="on" data-value="Kelembaban Tanah">Lembab</button>
+          <button type="button" data-value="Tinggi Air">Air</button>
+          <button type="button" data-value="Suhu Tanah">Suhu</button>
+          <button type="button" data-value="Curah Hujan">Hujan</button>
+        </div>
+        <div class="segmented" data-segmented aria-label="Pilih rentang" style="margin-bottom:14px">
+          <button type="button" class="on">7H</button>
+          <button type="button">30H</button>
+          <button type="button">90H</button>
+        </div>
+
+        <svg class="chart-svg" viewBox="0 0 360 230" role="img" aria-label="Grafik kelembaban tanah tujuh hari terakhir, cenderung naik dari 58 persen ke 71 persen">
+          <defs><linearGradient id="moistureFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00BC7D" stop-opacity=".28"/><stop offset="1" stop-color="#00BC7D" stop-opacity=".02"/></linearGradient></defs>
+          <g stroke="#E5E5E5" stroke-dasharray="3 3"><path d="M42 24H348"/><path d="M42 74H348"/><path d="M42 124H348"/><path d="M42 174H348"/></g>
+          <path d="M42 158 C86 140 110 118 150 126 S230 96 268 82 322 58 348 48 L348 190 L42 190 Z" fill="url(#moistureFill)"/>
+          <path d="M42 158 C86 140 110 118 150 126 S230 96 268 82 322 58 348 48" fill="none" stroke="#00BC7D" stroke-width="2.5" stroke-linecap="round"/>
+          <g fill="#00BC7D"><circle cx="42" cy="158" r="4"/><circle cx="150" cy="126" r="4"/><circle cx="268" cy="82" r="4"/><circle cx="348" cy="48" r="5" fill="#fff" stroke="#00BC7D" stroke-width="2.5"/></g>
+          <g fill="#737373" font-size="11" font-family="Poppins,sans-serif"><text x="42" y="210">Sen</text><text x="132" y="210">Rab</text><text x="222" y="210">Jum</text><text x="318" y="210">Min</text><text x="8" y="52">75</text><text x="8" y="102">65</text><text x="8" y="152">55</text><text x="8" y="192">45</text></g>
+        </svg>
+        <div class="chart-legend"><span class="legend-item"><span class="swatch" style="background:#00BC7D"></span>Kelembaban tanah (%)</span><span>Terakhir 71%</span></div>
+      </section>
+
+      <div class="spread" style="margin-top:24px;margin-bottom:12px">
+        <h2 class="section-title" style="margin:0">Peringatan Terbaru</h2>
+        <a href="alerts.html" style="font-size:13px;font-weight:600;color:var(--brand-pressed)">Lihat semua</a>
+      </div>
+      <div class="list">
+        <a class="list-card" href="alert-detail.html">
+          <div class="spread"><span class="badge badge-danger"><span>Peringatan</span><span>Tinggi</span></span><span class="badge badge-danger"><span>Baru</span></span></div>
+          <div class="list-title truncate" style="margin-top:10px">Muka air melewati ambang atas</div>
+          <div class="caption">Perangkat A2 · 18 menit lalu</div>
+        </a>
+        <a class="list-card" href="alert-detail.html">
+          <div class="spread"><span class="badge badge-warning"><span>Peringatan</span><span>Sedang</span></span><span class="badge badge-neutral"><span>Menunggu Sinkronisasi</span></span></div>
+          <div class="list-title truncate" style="margin-top:10px">Baterai device rendah</div>
+          <div class="caption">Perangkat A4 · 1 jam lalu</div>
+        </a>
+      </div>
+    </main>
+
+    <nav class="bottomnav" aria-label="Navigasi utama">
+      <a class="on" href="dashboard.html" aria-current="page"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>Beranda</span></a>
+      <a href="monitoring.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg><span>Pemantauan</span></a>
+      <a href="alerts.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17h.01"/></svg><span>Peringatan</span><span class="nav-badge">2</span></a>
+      <a href="sync.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-14.7 7"/><path d="M3 12a9 9 0 0 1 14.7-7"/><path d="M17 5h1.8V3.2"/><path d="M7 19H5.2v1.8"/></svg><span>Sinkronisasi</span><span class="nav-badge">3</span></a>
+    </nav>
+  </div>
+</body>
+</html>
