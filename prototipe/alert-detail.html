@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rincian Peringatan · Nyawit Mobile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/prototipe.css" />
+  <script src="assets/js/prototipe.js" defer></script>
+</head>
+<body data-nav="alerts">
+  <div class="phone-shell">
+    <header class="appbar">
+      <a class="icon-btn" href="alerts.html" aria-label="Kembali ke Peringatan">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </a>
+      <div class="appbar-title">
+        <div class="t truncate">Rincian Peringatan</div>
+        <div class="s truncate">Stasiun Gambut A</div>
+      </div>
+      <a class="avatar" href="profile.html" aria-label="Profil">RA</a>
+    </header>
+
+    <main class="page">
+      <div class="banner banner-danger" role="alert">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17h.01"/></svg>
+        <div><strong>Prioritas tinggi.</strong> Tinggi air berada 8 cm di atas ambang operasional dan belum diresolve.</div>
+      </div>
+
+      <section class="card" aria-label="Ringkasan alert">
+        <div class="spread">
+          <span class="badge badge-danger"><span>Tinggi</span></span>
+          <span class="badge badge-danger"><span>Baru</span></span>
+        </div>
+        <h1 class="section-title" style="margin:14px 0 6px">Muka air melewati ambang atas</h1>
+        <p class="caption">Peringatan dibuat dari pembacaan sensor terakhir yang tersimpan di SQLite lokal.</p>
+        <div style="height:8px"></div>
+        <div class="kv"><span class="k">Stasiun</span><span class="v">Stasiun Gambut A</span></div>
+        <div class="kv"><span class="k">Perangkat</span><span class="v">Perangkat A2 · Kanal</span></div>
+        <div class="kv"><span class="k">Metrik</span><span class="v">Tinggi air</span></div>
+        <div class="kv"><span class="k">Nilai terukur</span><span class="v">88 cm</span></div>
+        <div class="kv"><span class="k">Ambang</span><span class="v">80 cm</span></div>
+        <div class="kv"><span class="k">Waktu alert</span><span class="v">18 menit lalu</span></div>
+        <div class="kv"><span class="k">Status server</span><span class="v">Baru</span></div>
+        <div class="kv"><span class="k">Status lokal</span><span class="v">Belum diresolve</span></div>
+        <a class="btn btn-outline btn-block" href="monitoring-detail.html" style="margin-top:14px">Lihat data device</a>
+      </section>
+
+      <h2 class="section-title">Keadaan Sinkronisasi</h2>
+      <div class="list">
+        <div class="card">
+          <div class="row">
+            <span class="icon-tile tint-info" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-14.7 7"/><path d="M3 12a9 9 0 0 1 14.7-7"/><path d="M17 5h1.8V3.2"/><path d="M7 19H5.2v1.8"/></svg></span>
+            <div class="grow">
+              <div style="font-weight:600">Menunggu Sinkronisasi</div>
+              <div class="caption">Contoh setelah penyelesaian luring: perubahan tersimpan lokal dengan clientItemId, lalu terkirim sekali saat daring.</div>
+            </div>
+            <span class="badge badge-accent"><span>Antrean</span></span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="row">
+            <span class="icon-tile tint-warning" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="17" rx="2"/><path d="M9 4.5a3 3 0 0 1 6 0"/><path d="M8.5 12h7M8.5 16h5"/></svg></span>
+            <div class="grow">
+              <div style="font-weight:600">Konflik · Server Menang</div>
+              <div class="caption">Contoh bila alert sudah diselesaikan Admin Web: mobile memuat state server dan menutup job sebagai conflict/done.</div>
+            </div>
+            <span class="badge badge-info"><span>409</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div style="height:18px"></div>
+      <button class="btn btn-brand btn-block btn-lg" type="button" data-open-overlay="resolveSheet">Penyelesaian Peringatan</button>
+      <p class="caption" style="margin-top:10px;text-align:center">Ack tidak tersedia pada v1. Mobile hanya dapat menyelesaikan alert menjadi Selesai.</p>
+    </main>
+
+    <nav class="bottomnav" aria-label="Navigasi utama">
+      <a href="dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>Beranda</span></a>
+      <a href="monitoring.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg><span>Pemantauan</span></a>
+      <a class="on" href="alerts.html" aria-current="page"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17h.01"/></svg><span>Peringatan</span><span class="nav-badge">2</span></a>
+      <a href="sync.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-14.7 7"/><path d="M3 12a9 9 0 0 1 14.7-7"/><path d="M17 5h1.8V3.2"/><path d="M7 19H5.2v1.8"/></svg><span>Sinkronisasi</span><span class="nav-badge">3</span></a>
+    </nav>
+
+    <div id="resolveSheet" class="scrim" aria-hidden="true">
+      <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="resolveTitle">
+        <div class="sheet-grip" aria-hidden="true"></div>
+        <div class="sheet-head">
+          <div>
+            <div id="resolveTitle" class="sheet-title">Penyelesaian Peringatan</div>
+            <div class="sheet-sub">Muka air melewati ambang atas · Perangkat A2</div>
+          </div>
+          <button class="icon-btn" type="button" data-close-overlay aria-label="Tutup penyelesaian">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+
+        <div id="resolveState" class="banner banner-info" role="status">
+          <span>Mode luring: penyelesaian akan disimpan sebagai <strong>Menunggu Sinkronisasi</strong> dan dikirim sekali saat daring.</span>
+        </div>
+
+        <form id="resolveForm" novalidate>
+          <div class="field">
+            <label for="resolutionNote">Catatan penyelesaian <span style="color:var(--destructive)">*</span></label>
+            <textarea id="resolutionNote" class="textarea" placeholder="Contoh: Pintu air dibuka 20 cm dan muka air mulai turun." rows="4"></textarea>
+            <p class="field-error" role="alert"></p>
+          </div>
+          <div class="caption" style="margin-bottom:16px">Catatan wajib diisi. Setelah trim, teks kosong tidak dapat dikirim.</div>
+          <div class="row">
+            <button class="btn btn-outline grow" type="button" data-close-overlay>Batal</button>
+            <button class="btn btn-brand grow" type="submit">Simpan Penyelesaian</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </div>
+</body>
+</html>
