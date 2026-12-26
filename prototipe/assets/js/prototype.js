@@ -164,34 +164,145 @@
 
   function initAlertFilters() {
     var chips = document.querySelectorAll("[data-alert-filter]");
-    if (!chips.length) return;
+    var search = document.querySelector("[data-alert-search]");
+    if (!chips.length && !search) return;
     var cards = document.querySelectorAll("[data-alert-priority]");
     var empty = document.getElementById("alertFilterEmpty");
-    function apply(filter) {
-      chips.forEach(function (chip) {
-        var active = chip.getAttribute("data-alert-filter") === filter;
-        chip.classList.toggle("on", active);
-        chip.setAttribute("aria-pressed", active ? "true" : "false");
+    var dot = document.querySelector("[data-filter-active-dot]");
+    var statusBoxes = document.querySelectorAll("[data-filter-status]");
+    var priorityBoxes = document.querySelectorAll("[data-filter-priority]");
+    var kpiButtons = document.querySelectorAll("[data-alert-kpi-filter]");
+    var resultStatus = document.querySelector("[data-alert-result-status]");
+    var state = { statuses: null, syncOnly: false, priorities: null, query: "", preset: "" };
+    function isDefault() {
+      return !state.statuses && !state.syncOnly && !state.priorities && !state.query && !state.preset;
+    }
+    function syncSurfaces(visible) {
+      kpiButtons.forEach(function (button) {
+        var on = state.preset === button.getAttribute("data-alert-kpi-filter");
+        button.classList.toggle("on", on);
+        button.setAttribute("aria-pressed", on ? "true" : "false");
       });
+      statusBoxes.forEach(function (box) {
+        box.checked = state.statuses ? state.statuses.has(box.getAttribute("data-filter-status")) : false;
+      });
+      priorityBoxes.forEach(function (box) {
+        box.checked = state.priorities ? state.priorities.has(box.getAttribute("data-filter-priority")) : false;
+      });
+      if (resultStatus) {
+        if (isDefault()) {
+          resultStatus.hidden = true;
+          resultStatus.textContent = "";
+        } else {
+          var label = state.preset === "open" ? "Open alerts" : state.preset === "high" ? "High priority alerts" : state.preset === "pending-sync" ? "Alerts pending sync" : "";
+          resultStatus.textContent = "Showing " + visible + " of " + cards.length + " alerts" + (label ? " — " + label : "") + ".";
+          resultStatus.hidden = false;
+        }
+      }
+    }
+    function render() {
       var visible = 0;
       cards.forEach(function (card) {
-        var show = filter === "all" || (filter === "high" && card.dataset.alertPriority === "high") || (filter === "pending-sync" && card.dataset.alertSync === "pending");
+        var show = true;
+        if (state.statuses && card.dataset.alertStatus && !state.statuses.has(card.dataset.alertStatus)) show = false;
+        if (state.syncOnly && card.dataset.alertSync !== "pending") show = false;
+        if (state.priorities && !state.priorities.has(card.dataset.alertPriority)) show = false;
+        if (state.query && card.textContent.toLowerCase().indexOf(state.query) === -1) show = false;
         card.hidden = !show;
         if (show) visible++;
       });
       if (empty) empty.hidden = visible !== 0;
+      if (dot) dot.hidden = isDefault();
+      syncSurfaces(visible);
+    }
+    function setChip(value) {
+      chips.forEach(function (chip) {
+        var active = chip.getAttribute("data-alert-filter") === value;
+        chip.classList.toggle("on", active);
+        chip.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+    }
+    function applyChipValue(value) {
+      state.statuses = null;
+      state.syncOnly = false;
+      state.priorities = null;
+      state.preset = "";
+      if (value === "high") {
+        state.priorities = new Set(["high"]);
+        state.preset = "high";
+      } else if (value === "pending-sync") {
+        state.syncOnly = true;
+        state.preset = "pending-sync";
+      } else if (value === "open") {
+        state.statuses = new Set(["new", "pending", "in-progress"]);
+        state.preset = "open";
+      } else if (value !== "all") {
+        state.statuses = new Set([value]);
+      }
+      setChip(value);
+      render();
+    }
+    function resetAll() {
+      state = { statuses: null, syncOnly: false, priorities: null, query: "", preset: "" };
+      if (search) search.value = "";
+      statusBoxes.forEach(function (box) {
+        box.checked = false;
+      });
+      priorityBoxes.forEach(function (box) {
+        box.checked = false;
+      });
+      setChip("all");
+      render();
     }
     chips.forEach(function (chip) {
       chip.addEventListener("click", function () {
-        apply(chip.getAttribute("data-alert-filter"));
+        applyChipValue(chip.getAttribute("data-alert-filter"));
       });
     });
-    document.querySelectorAll("[data-alert-filter-reset]").forEach(function (button) {
+    kpiButtons.forEach(function (button) {
       button.addEventListener("click", function () {
-        apply("all");
+        var value = button.getAttribute("data-alert-kpi-filter");
+        applyChipValue(state.preset === value ? "all" : value);
       });
     });
-    apply("all");
+    if (search) {
+      search.addEventListener("input", function () {
+        state.query = search.value.trim().toLowerCase();
+        render();
+      });
+    }
+    document.querySelectorAll("[data-alert-filter-reset]").forEach(function (button) {
+      button.addEventListener("click", resetAll);
+    });
+    var applyBtn = document.getElementById("alertFilterApply");
+    if (applyBtn) {
+      applyBtn.addEventListener("click", function () {
+        var prios = new Set();
+        priorityBoxes.forEach(function (box) {
+          if (box.checked) prios.add(box.getAttribute("data-filter-priority"));
+        });
+        state.priorities = prios.size ? prios : null;
+        var stats = [];
+        statusBoxes.forEach(function (box) {
+          if (box.checked) stats.push(box.getAttribute("data-filter-status"));
+        });
+        state.statuses = stats.length ? new Set(stats) : null;
+        state.syncOnly = false;
+        state.preset = "";
+        setChip(stats.length === 1 ? stats[0] : "all");
+        render();
+        closeOverlay(document.getElementById("alertFilterSheet"));
+      });
+    }
+    var resetBtn = document.getElementById("alertFilterReset");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        resetAll();
+        closeOverlay(document.getElementById("alertFilterSheet"));
+      });
+    }
+    setChip("all");
+    render();
   }
 
   function initChips() {
@@ -203,19 +314,47 @@
     });
   }
 
-  function openOverlay(id) {
+  var lastOverlayTrigger = null;
+
+  function openOverlay(id, trigger) {
     var el = document.getElementById(id);
-    if (el) el.classList.add("open");
+    if (!el) return;
+    lastOverlayTrigger = trigger || document.activeElement;
+    el.classList.add("open");
+    el.setAttribute("aria-hidden", "false");
+    if (!el.dataset.trapBound) {
+      el.dataset.trapBound = "true";
+      el.addEventListener("keydown", function (event) {
+        if (event.key !== "Tab") return;
+        var focusables = el.querySelectorAll("button, input, a[href], [tabindex]:not([tabindex='-1'])");
+        if (!focusables.length) return;
+        var first = focusables[0];
+        var last = focusables[focusables.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      });
+    }
+    var target = el.querySelector("[data-autofocus]") || el.querySelector("button, input");
+    if (target) target.focus();
   }
 
   function closeOverlay(el) {
-    if (el) el.classList.remove("open");
+    if (!el) return;
+    el.classList.remove("open");
+    el.setAttribute("aria-hidden", "true");
+    if (lastOverlayTrigger && document.contains(lastOverlayTrigger)) lastOverlayTrigger.focus();
+    lastOverlayTrigger = null;
   }
 
   function initOverlays() {
     document.querySelectorAll("[data-open-overlay]").forEach(function (trigger) {
       trigger.addEventListener("click", function () {
-        openOverlay(trigger.getAttribute("data-open-overlay"));
+        openOverlay(trigger.getAttribute("data-open-overlay"), trigger);
       });
     });
     document.querySelectorAll(".scrim, .modal-wrap").forEach(function (scrim) {
