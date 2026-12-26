@@ -20,24 +20,178 @@
   function setActiveWithin(container, selector, target) {
     container.querySelectorAll(selector).forEach(function (item) {
       item.classList.toggle("on", item === target);
-      item.setAttribute("aria-selected", item === target ? "true" : "false");
+      item.setAttribute("aria-pressed", item === target ? "true" : "false");
     });
+  }
+
+  var CHART_DATA = {
+    moisture: { caption: "Soil moisture (%)", ariaBase: "Soil moisture chart", color: "#00BC7D", unit: "%", min: 0, max: 100, threshold: null, axis: [100, 75, 50, 25], series: { "7": [58, 61, 64, 63, 68, 70, 71], "30": [52, 55, 57, 60, 59, 62, 64, 63, 66, 68] } },
+    water: { caption: "Water level (cm)", ariaBase: "Water level chart", color: "#3D86FE", unit: "cm", min: 45, max: 90, threshold: 80, axis: [90, 75, 60, 45], series: { "7": [54, 58, 64, 68, 76, 82, 88], "30": [46, 50, 54, 58, 62, 66, 70, 74, 82, 88] } },
+    temperature: { caption: "Soil temperature (°C)", ariaBase: "Soil temperature chart", color: "#E6A826", unit: "°C", min: 20, max: 35, threshold: null, axis: [35, 30, 25, 20], series: { "7": [26, 27, 26.5, 28, 27.5, 28.2, 28.4], "30": [25, 26, 25.5, 27, 26.8, 27.4, 28, 27.6, 28.1, 28.4] } },
+    rainfall: { caption: "Rainfall (mm)", ariaBase: "Rainfall chart", color: "#00B8DB", unit: "mm", min: 0, max: 20, threshold: null, axis: [20, 15, 10, 5], series: { "7": [0, 2, 0, 4, 1, 3, 6], "30": [0, 1, 0, 3, 2, 0, 4, 2, 3, 6] } }
+  };
+
+  function chartPoint(value, min, max, index, count) {
+    return {
+      x: 42 + index * (306 / (count - 1)),
+      y: 190 - ((value - min) / (max - min)) * 166
+    };
+  }
+
+  function updateDashboardChart(chartCard) {
+    var metricButton = chartCard.querySelector('[data-chart-controls="metric"] button.on');
+    var rangeButton = chartCard.querySelector('[data-chart-controls="range"] button.on');
+    if (!metricButton || !rangeButton) return;
+    var metric = CHART_DATA[metricButton.dataset.metric];
+    if (!metric) return;
+    var rangeKey = rangeButton.dataset.rangeKey;
+    var values = metric.series[rangeKey];
+    var points = values.map(function (value, index) {
+      return chartPoint(value, metric.min, metric.max, index, values.length);
+    });
+    var linePath = points.map(function (point, index) {
+      return (index ? "L" : "M") + point.x.toFixed(1) + " " + point.y.toFixed(1);
+    }).join(" ");
+    var lineEl = chartCard.querySelector("#chartLinePath");
+    var areaEl = chartCard.querySelector("#chartAreaPath");
+    if (lineEl) {
+      lineEl.setAttribute("d", linePath);
+      lineEl.setAttribute("stroke", metric.color);
+    }
+    if (areaEl) areaEl.setAttribute("d", linePath + " L348 190 L42 190 Z");
+    chartCard.querySelectorAll("#chartGradient stop").forEach(function (stop) {
+      stop.setAttribute("stop-color", metric.color);
+    });
+    var pointsGroup = chartCard.querySelector("#chartPoints");
+    if (pointsGroup) {
+      pointsGroup.innerHTML = "";
+      points.forEach(function (point, index) {
+        var circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        circle.setAttribute("cx", point.x.toFixed(1));
+        circle.setAttribute("cy", point.y.toFixed(1));
+        if (index === points.length - 1) {
+          circle.setAttribute("r", "5");
+          circle.setAttribute("fill", "#fff");
+          circle.setAttribute("stroke", "#9CA3AF");
+          circle.setAttribute("stroke-width", "2.5");
+        } else {
+          circle.setAttribute("r", "4");
+          circle.setAttribute("fill", metric.color);
+        }
+        pointsGroup.appendChild(circle);
+      });
+    }
+    var axisY = chartCard.querySelector("#chartAxisY");
+    if (axisY) {
+      axisY.innerHTML = "";
+      metric.axis.forEach(function (value, index) {
+        var text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        text.setAttribute("x", "8");
+        text.setAttribute("y", String(32 + index * 50));
+        text.textContent = String(value);
+        axisY.appendChild(text);
+      });
+    }
+    var axisX = chartCard.querySelector("#chartAxisX");
+    if (axisX) {
+      axisX.innerHTML = "";
+      var labels = rangeKey === "30" ? ["Day 1", "Day 10", "Day 20", "Day 30"] : ["Mon", "Wed", "Fri", "Sun"];
+      var indexes = rangeKey === "30" ? [0, 3, 6, 9] : [0, 2, 4, 6];
+      labels.forEach(function (label, labelIndex) {
+        var point = points[indexes[labelIndex]];
+        var text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        text.setAttribute("x", point.x.toFixed(1));
+        text.setAttribute("y", "210");
+        text.setAttribute("text-anchor", labelIndex === 0 ? "start" : (labelIndex === labels.length - 1 ? "end" : "middle"));
+        text.textContent = label;
+        axisX.appendChild(text);
+      });
+    }
+    var threshold = chartCard.querySelector("#thresholdGroup");
+    if (threshold) {
+      if (metric.threshold === null) {
+        threshold.style.display = "none";
+      } else {
+        threshold.style.display = "";
+        var thresholdY = 190 - ((metric.threshold - metric.min) / (metric.max - metric.min)) * 166;
+        var thresholdLine = chartCard.querySelector("#thresholdLine");
+        var thresholdLabel = chartCard.querySelector("#thresholdLabel");
+        if (thresholdLine) {
+          thresholdLine.setAttribute("d", "M42 " + thresholdY.toFixed(1) + "H348");
+        }
+        if (thresholdLabel) {
+          thresholdLabel.setAttribute("y", (thresholdY - 8).toFixed(1));
+          thresholdLabel.textContent = "Upper threshold " + metric.threshold + " cm";
+        }
+      }
+    }
+    var caption = chartCard.querySelector("#chartCaption");
+    if (caption) caption.textContent = "Updated at 09:41 · " + rangeButton.dataset.rangeCaption + " · offline data";
+    var legendMetric = chartCard.querySelector("#chartLegendMetric");
+    if (legendMetric) legendMetric.textContent = metric.caption;
+    var lastValue = chartCard.querySelector("#chartLastValue");
+    var last = values[values.length - 1];
+    if (lastValue) lastValue.textContent = "Last " + last + metric.unit;
+    var swatch = chartCard.querySelector("#chartSwatch");
+    if (swatch) swatch.style.background = metric.color;
+    var chart = chartCard.querySelector("#dashboardChart");
+    if (chart) {
+      var aria = metric.ariaBase + " " + rangeButton.dataset.rangeAria + ", last value " + last + metric.unit;
+      if (metric.threshold !== null && last >= metric.threshold) aria += ", exceeding the " + metric.threshold + " cm upper threshold";
+      chart.setAttribute("aria-label", aria);
+    }
+    var lastTime = chartCard.querySelector("#chartLastTime");
+    if (lastTime) lastTime.setAttribute("y", Math.max(14, points[points.length - 1].y - 10).toFixed(1));
   }
 
   function initSegmented() {
     document.querySelectorAll("[data-segmented]").forEach(function (group) {
-      group.setAttribute("role", "tablist");
+      group.setAttribute("role", "group");
       group.querySelectorAll("button").forEach(function (button) {
-        button.setAttribute("role", "tab");
+        button.setAttribute("aria-pressed", button.classList.contains("on") ? "true" : "false");
         button.addEventListener("click", function () {
           setActiveWithin(group, "button", button);
           var label = group.getAttribute("data-label-target");
           var output = label ? document.getElementById(label) : null;
           if (output) output.textContent = button.textContent.trim();
+          var chartCard = group.closest(".chart-card");
+          if (chartCard) updateDashboardChart(chartCard);
           group.dispatchEvent(new CustomEvent("segmentchange", { bubbles: true, detail: { value: button.dataset.value || button.textContent.trim() } }));
         });
       });
     });
+  }
+
+  function initAlertFilters() {
+    var chips = document.querySelectorAll("[data-alert-filter]");
+    if (!chips.length) return;
+    var cards = document.querySelectorAll("[data-alert-priority]");
+    var empty = document.getElementById("alertFilterEmpty");
+    function apply(filter) {
+      chips.forEach(function (chip) {
+        var active = chip.getAttribute("data-alert-filter") === filter;
+        chip.classList.toggle("on", active);
+        chip.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+      var visible = 0;
+      cards.forEach(function (card) {
+        var show = filter === "all" || (filter === "high" && card.dataset.alertPriority === "high") || (filter === "pending-sync" && card.dataset.alertSync === "pending");
+        card.hidden = !show;
+        if (show) visible++;
+      });
+      if (empty) empty.hidden = visible !== 0;
+    }
+    chips.forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        apply(chip.getAttribute("data-alert-filter"));
+      });
+    });
+    document.querySelectorAll("[data-alert-filter-reset]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        apply("all");
+      });
+    });
+    apply("all");
   }
 
   function initChips() {
@@ -110,7 +264,7 @@
     name: "Admin Lokasi Sebangau",
     role: "ADMIN_LOCATION",
     stationId: "station-lpa-001",
-    stationName: "Stasiun Pemantauan Lahan Gambut Sebangau"
+    stationName: "Sebangau Peatland Monitoring Station"
   };
 
   function applyDemoSession() {
@@ -136,6 +290,23 @@
   function initLoginForm() {
     var form = document.getElementById("loginForm");
     if (!form) return;
+    var emailInput = document.getElementById("loginEmail");
+    var passwordInput = document.getElementById("loginPassword");
+    function fillDemoPassword() {
+      if (!emailInput || !passwordInput) return;
+      var emailValue = emailInput.value.trim().toLowerCase();
+      if (emailValue === DEMO_ACCOUNT.email) {
+        passwordInput.value = DEMO_ACCOUNT.password;
+        fieldError(passwordInput, "");
+      } else if (passwordInput.value === DEMO_ACCOUNT.password) {
+        passwordInput.value = "";
+      }
+    }
+    if (emailInput) {
+      emailInput.addEventListener("input", fillDemoPassword);
+      emailInput.addEventListener("change", fillDemoPassword);
+      fillDemoPassword();
+    }
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       var email = document.getElementById("loginEmail");
@@ -146,7 +317,7 @@
       var firstInvalid = null;
       var emailValue = email.value.trim().toLowerCase();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue)) {
-        fieldError(email, "Masukkan alamat email yang valid.");
+        fieldError(email, "Enter a valid email address.");
         valid = false;
         failedLabels.push("Email");
         if (!firstInvalid) firstInvalid = email;
@@ -154,7 +325,7 @@
         fieldError(email, "");
       }
       if (password.value.length < 8) {
-        fieldError(password, "Password minimal 8 karakter.");
+        fieldError(password, "Password must be at least 8 characters.");
         valid = false;
         failedLabels.push("Password");
         if (!firstInvalid) firstInvalid = password;
@@ -162,14 +333,14 @@
         fieldError(password, "");
       }
       if (valid && (emailValue !== DEMO_ACCOUNT.email || password.value !== DEMO_ACCOUNT.password)) {
-        fieldError(password, "Email atau password demo tidak cocok.");
+        fieldError(password, "Demo email or password does not match.");
         valid = false;
         failedLabels.push("Email atau password demo");
         if (!firstInvalid) firstInvalid = password;
       }
       if (!valid) {
         var summaryText = summary.querySelector("span");
-        if (summaryText) summaryText.textContent = "Periksa kembali: " + failedLabels.join(", ") + ".";
+        if (summaryText) summaryText.textContent = "Check again: " + failedLabels.join(", ") + ".";
       }
       summary.classList.toggle("show", !valid);
       if (!valid) {
@@ -178,7 +349,7 @@
       }
       var button = form.querySelector("button[type=submit]");
       button.disabled = true;
-      button.textContent = "Memeriksa kredensial…";
+      button.textContent = "Checking credentials…";
       window.setTimeout(function () {
         window.sessionStorage.setItem("nyawitPrototypeSession", JSON.stringify({
           email: DEMO_ACCOUNT.email,
@@ -189,7 +360,7 @@
           loggedInAt: new Date().toISOString()
         }));
         button.disabled = false;
-        button.textContent = "Masuk";
+        button.textContent = "Login";
         window.location.href = "dashboard.html";
       }, 650);
     });
@@ -211,9 +382,9 @@
       if (state) {
         state.classList.remove("show");
         state.classList.add("show", "banner", "banner-success");
-        state.innerHTML = "<strong>Menunggu Sinkronisasi.</strong> Penyelesaian disimpan lokal dan akan terkirim saat online dengan clientItemId yang sama.";
+        state.innerHTML = "<span>Pending Sync.</span> Resolution saved locally; it will be sent once online with the same clientItemId.";
       }
-      showToast("Penyelesaian disimpan sebagai Menunggu Sinkronisasi");
+      showToast("Resolution saved as Pending Sync");
     });
   }
 
@@ -226,10 +397,10 @@
       var next = document.getElementById("newPassword");
       var confirm = document.getElementById("confirmPassword");
       var valid = true;
-      if (!current.value) { fieldError(current, "Password saat ini wajib diisi."); valid = false; } else fieldError(current, "");
-      if (next.value.length < 8) { fieldError(next, "Password baru minimal 8 karakter."); valid = false; } else fieldError(next, "");
-      if (confirm.value !== next.value) { fieldError(confirm, "Konfirmasi password belum sama."); valid = false; } else fieldError(confirm, "");
-      if (valid) showToast("Password diperbarui. Silakan masuk ulang di perangkat ini.");
+      if (!current.value) { fieldError(current, "Current password is required."); valid = false; } else fieldError(current, "");
+      if (next.value.length < 8) { fieldError(next, "New password must be at least 8 characters."); valid = false; } else fieldError(next, "");
+      if (confirm.value !== next.value) { fieldError(confirm, "Password confirmation does not match."); valid = false; } else fieldError(confirm, "");
+      if (valid) showToast("Password updated. Please log in again on this device.");
     });
   }
 
@@ -239,13 +410,13 @@
         if (button.disabled) return;
         var oldText = button.textContent;
         button.disabled = true;
-        button.textContent = "Menyinkronkan…";
+        button.textContent = "Syncing…";
         window.setTimeout(function () {
           button.disabled = false;
           button.textContent = oldText;
-          showToast("Sinkronisasi selesai. Data terbaru sudah tersimpan lokal.");
+          showToast("Sync complete. Latest data is stored locally.");
           var stamp = document.getElementById("lastSyncStamp");
-          if (stamp) stamp.textContent = "Baru saja";
+          if (stamp) stamp.textContent = "Just now";
         }, 900);
       });
     });
@@ -258,7 +429,7 @@
         if (!input) return;
         var visible = input.type === "password";
         input.type = visible ? "text" : "password";
-        button.setAttribute("aria-label", visible ? "Sembunyikan password" : "Lihat password");
+        button.setAttribute("aria-label", visible ? "Hide password" : "Show password");
       });
     });
   }
@@ -266,6 +437,8 @@
   document.addEventListener("DOMContentLoaded", function () {
     applyDemoSession();
     initSegmented();
+    document.querySelectorAll(".chart-card").forEach(updateDashboardChart);
+    initAlertFilters();
     initChips();
     initOverlays();
     initLoginForm();
