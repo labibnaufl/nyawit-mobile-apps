@@ -87,10 +87,50 @@
     var error = field.querySelector(".field-error");
     input.classList.toggle("err", Boolean(message));
     input.setAttribute("aria-invalid", message ? "true" : "false");
-    if (error) {
-      error.textContent = message || "";
-      error.classList.toggle("show", Boolean(message));
+    if (message) {
+      if (!error) {
+        error = document.createElement("p");
+        error.className = "field-error";
+        field.appendChild(error);
+      }
+      error.id = input.id + "Error";
+      error.textContent = message;
+      error.classList.add("show");
+      error.setAttribute("role", "alert");
+      input.setAttribute("aria-describedby", error.id);
+    } else if (error) {
+      error.remove();
+      input.removeAttribute("aria-describedby");
     }
+  }
+
+  var DEMO_ACCOUNT = {
+    email: "admin.sebangau@lpa.id",
+    password: "AdminLokasi@LPA123",
+    name: "Admin Lokasi Sebangau",
+    role: "ADMIN_LOCATION",
+    stationId: "station-lpa-001",
+    stationName: "Stasiun Pemantauan Lahan Gambut Sebangau"
+  };
+
+  function applyDemoSession() {
+    var raw = window.sessionStorage.getItem("nyawitPrototypeSession");
+    if (!raw) return;
+    var session;
+    try {
+      session = JSON.parse(raw);
+    } catch (error) {
+      return;
+    }
+    document.querySelectorAll("[data-demo-station]").forEach(function (el) {
+      el.textContent = session.stationName;
+    });
+    document.querySelectorAll("[data-demo-user]").forEach(function (el) {
+      el.textContent = session.name;
+    });
+    document.querySelectorAll("[data-demo-email]").forEach(function (el) {
+      el.textContent = session.email;
+    });
   }
 
   function initLoginForm() {
@@ -102,24 +142,52 @@
       var password = document.getElementById("loginPassword");
       var summary = document.getElementById("loginError");
       var valid = true;
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+      var failedLabels = [];
+      var firstInvalid = null;
+      var emailValue = email.value.trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue)) {
         fieldError(email, "Masukkan alamat email yang valid.");
         valid = false;
+        failedLabels.push("Email");
+        if (!firstInvalid) firstInvalid = email;
       } else {
         fieldError(email, "");
       }
       if (password.value.length < 8) {
         fieldError(password, "Password minimal 8 karakter.");
         valid = false;
+        failedLabels.push("Password");
+        if (!firstInvalid) firstInvalid = password;
       } else {
         fieldError(password, "");
       }
+      if (valid && (emailValue !== DEMO_ACCOUNT.email || password.value !== DEMO_ACCOUNT.password)) {
+        fieldError(password, "Email atau password demo tidak cocok.");
+        valid = false;
+        failedLabels.push("Email atau password demo");
+        if (!firstInvalid) firstInvalid = password;
+      }
+      if (!valid) {
+        var summaryText = summary.querySelector("span");
+        if (summaryText) summaryText.textContent = "Periksa kembali: " + failedLabels.join(", ") + ".";
+      }
       summary.classList.toggle("show", !valid);
-      if (!valid) return;
+      if (!valid) {
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
       var button = form.querySelector("button[type=submit]");
       button.disabled = true;
       button.textContent = "Memeriksa kredensial…";
       window.setTimeout(function () {
+        window.sessionStorage.setItem("nyawitPrototypeSession", JSON.stringify({
+          email: DEMO_ACCOUNT.email,
+          name: DEMO_ACCOUNT.name,
+          role: DEMO_ACCOUNT.role,
+          stationId: DEMO_ACCOUNT.stationId,
+          stationName: DEMO_ACCOUNT.stationName,
+          loggedInAt: new Date().toISOString()
+        }));
         button.disabled = false;
         button.textContent = "Masuk";
         window.location.href = "dashboard.html";
@@ -196,6 +264,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    applyDemoSession();
     initSegmented();
     initChips();
     initOverlays();
