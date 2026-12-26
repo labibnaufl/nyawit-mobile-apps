@@ -205,16 +205,16 @@ Web memakai Poppins untuk sans, heading, dan mono melalui variabel `--font-poppi
 
 | Varian | Ukuran/tinggi baris | Berat | Penggunaan |
 |---|---:|---:|---|
-| `display` | 30/39 | 600 | Judul login |
+| `display` | 30/39 | 700 | Judul login |
 | `pageTitle` | 24/32 | 700 | Judul layar utama |
-| `sectionTitle` | 18/26 | 600 | Judul seksi |
-| `cardTitle` | 16/24 | 600 | Judul kartu |
-| `body` | 14/21 | 400 | Isi utama |
-| `bodyMedium` | 14/21 | 500 | Nilai singkat dan label kontrol |
-| `input` | 15/22 | 500 | Teks input dan tombol utama |
-| `caption` | 12/18 | 400 | Metadata pendukung |
-| `micro` | 11/16 | 500 | Badge dan meta kecil |
-| `kpiValue` | 24/28 | 700 | Angka ringkasan utama |
+| `sectionTitle` | 20/28 | 700 | Judul seksi dan nama stasiun pada appbar |
+| `cardTitle` | 17/24 | 700 | Judul kartu dan item daftar |
+| `body` | 15/23 | 400 | Isi utama |
+| `bodyMedium` | 15/22 | 600 | Nilai singkat dan label kontrol |
+| `input` | 16/24 | 500 | Teks input, search, dan tombol utama |
+| `caption` | 13/20 | 500 | Metadata pendukung dengan kontras `#525252` |
+| `micro` | 12/17 | 600 | Badge dan meta kecil |
+| `kpiValue` | 28/32 | 800 | Angka ringkasan utama, memakai tabular numerals |
 
 Aturan:
 
@@ -223,6 +223,8 @@ Aturan:
 - Judul tidak dibuat uppercase hanya untuk dekorasi.
 - Angka metrik memakai label satuan dan pemisah ribuan format Indonesia bila relevan.
 - Font scaling sistem harus didukung tanpa memotong kontrol atau menumpuk badge.
+- Kepala memakai keseimbangan wrap (`text-wrap: balance` sebagai padanan konseptual di React Native) dan teks isi memakai wrap yang menghindari kata terakhir yatim bila platform mendukungnya.
+- Angka KPI, nilai KV, legenda grafik, dan nilai hero memakai tabular numerals agar angka tidak bergeser saat berubah.
 
 ## 6. Spacing, radius, dan elevasi
 
@@ -352,6 +354,10 @@ Setiap tab memakai ikon 24 dan label 11. Tab aktif memakai ikon fill dan warna b
 
 - Alerts: jumlah alert terbuka untuk stasiun pengguna.
 - Sync: jumlah outbox yang belum terkirim.
+- Badge Alerts memakai danger; badge Sync memakai warning/accent ink gelap, bukan danger, karena antrean offline adalah kondisi normal. Badge disembunyikan pada 0, dibatasi `99+`, dan nama aksesibelnya menjelaskan hitungan (mis. “Alerts, 2 open” / “Sync, 3 items not yet sent”).
+- Keadaan tekan wajib terlihat dalam 80–150ms tanpa menggeser layout (background pressed dan/atau `scale(.97)`); fokus keyboard memakai outline solid brand-strong 3px dengan offset 2px, dan gap antar-tab minimal 8px agar ring fokus tidak bertabrakan.
+- Label tab tidak boleh bertabrakan pada lebar 320px atau skala teks 200%. Jika “Monitoring” terpotong, kecilkan ikon/label secara terencana atau biarkan tinggi nav tumbuh; jangan memotong makna diam-diam.
+- Kontrak layout React Native: pilih nav in-flow atau overlay secara eksplisit. Bila floating/overlay, inset konten bawah = tinggi nav (76) + 12 + satu sumber safe-area (`useSafeAreaInsets`), dan offset toast diturunkan dari token tinggi nav yang sama. Jangan menumpuk margin dan padding safe-area.
 
 Profile tidak menjadi tab kelima. Akses Profile dilakukan dari aksi akun pada header dan berisi identitas user/stasiun, ganti password online, serta logout. Logout harus memperingatkan outbox yang belum terkirim.
 
@@ -370,6 +376,42 @@ Profile tidak menjadi tab kelima. Akses Profile dilakukan dari aksi akun pada he
 - Chart card dengan pemilih metrik dan rentang 7H/30H untuk tampilan dashboard.
 - Daftar alert terbaru memakai AlertListItem ringkas.
 - Bila offline, data cache tetap tampil dengan banner dan timestamp, bukan layar kosong.
+
+#### 9.3.1 Pola referensi Dashboard (adaptasi)
+
+Dashboard mengambil pola baca referensi finansial — identitas, satu metrik utama, aksi cepat, insight berikutnya, lalu daftar operasional — tetapi mengganti domain, bahasa, dan tokennya menjadi konteks stasiun gambut Nyawit. Urutan baca yang wajib dipertahankan:
+
+```text
+Header stasiun + freshness
+→ hero kondisi stasiun
+→ aksi cepat (maksimal dua aksi bernama + satu ikon)
+→ kartu needs-attention
+→ Latest Alerts dengan filter ringkas
+→ Station Summary
+→ chart evidence
+→ floating bottom navigation
+```
+
+| Elemen referensi | Padanan Nyawit | Aturan |
+|---|---|---|
+| Avatar, sapaan, Search, Bell | Logo Nyawit, nama stasiun, chip `Offline · last 09.41`, avatar Profile | Dashboard tidak membutuhkan Search; jalan masuk utama ke peringatan adalah tab Alerts dan kartu needs-attention. |
+| Label + angka pendapatan besar + delta | Label metrik, nilai besar, delta terhadap ambang | Satu metrik utama yang sama dengan alert prioritas tertinggi, misalnya Water Level 88 cm dan `8 cm above upper threshold · updated 09:41`. |
+| `+ Invoice`, `Tagih`, QR hitam | `Review alert` (primer di hero), `Device A2` (sekunder), tombol ikon Sync 52x52 | Maksimal dua aksi bernama; ikon tanpa label hanya untuk Sync yang sudah dikenal dari bottom nav. |
+| Kartu Asisten tagihan | Kartu `Needs attention` | Ikon tile danger, judul, bubble konteks berisi nilai/ambang/waktu, dan satu aksi outline ke bukti device. Tanpa klaim AI/asisten generik. |
+| Filter `Semua`, `Telat 3`, `Minggu ini` | Chip `All`, `High 1`, `Pending Sync 1`, lalu `View all` minimal 48dp | Hitungan chip harus sama dengan isi daftar dan badge tab. |
+| Baris Invoice terbuka | AlertListItem | Ikon tile kiri, judul alert, metadata device/nilai/ambang/waktu; nilai atau badge status di kanan. Jangan memadatkan tabel web. |
+| Floating bottom nav | Floating bottom nav Nyawit | Inset 12, radius 24, border kuat, shadow float; tab aktif memakai pill `success-bg` dengan ikon fill dan label brand-strong. |
+
+Komponen dan token pola ini:
+
+- `HeroPanel`: radius 24, padding 22, gradien hijau dalam `#004D00 → #006400` untuk kondisi kritis; nilai utama 38/42, berat 800; delta 14/21. Jika tidak ada alert tinggi, hero tidak memakai gradien bahaya—gunakan permukaan netral/success sesuai status.
+- `HeroActions`: grid `1fr 1fr 52px`, gap 10; aksi primer putih dengan teks `#007A00`, aksi sekunder transparan dengan border putih 45%, aksi ikon 52x52 berlatar `#111827`.
+- `InsightCard`: kartu putih radius 16, padding 20; bubble konteks memakai `muted`, radius 14, padding 14/16; satu aksi outline penuh.
+- `StationSummary`: empat KPI dua kolom setelah alerts; label minimal dua baris yang stabil dan nilai sejajar antarbaris.
+- `ChartEvidence`: Dashboard hanya 7H/30H; 90H tetap di Monitoring. Metrik default mengikuti alert prioritas tertinggi, garis ambang diberi label, titik terakhir luring dibuat hollow dengan waktu absolut, dan `aria-label`/caption/legend/last-value terikat pada metrik dan rentang terpilih.
+- State kosong: bila tidak ada yang perlu perhatian, sembunyikan `InsightCard`; bila daftar kosong, tampilkan empty state spesifik dan jalan keluar ke Monitoring/Sync.
+
+Jangan menyalin gradien biru finansial, copy Invoice/Tagih/Asisten, tombol QR tanpa label, status bar palsu, atau urutan KPI-chart-alerts lama. Identitas visual tetap hijau brand/peat, Poppins, dan token kanonik pada bagian 3.
 
 ### 9.4 Monitoring
 
