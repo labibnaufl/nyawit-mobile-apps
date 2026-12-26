@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Pusat Sinkronisasi · Nyawit Mobile</title>
+  <title>Sync Center · Nyawit Mobile</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -14,105 +14,105 @@
   <div class="phone-shell">
     <header class="appbar">
       <div class="appbar-title">
-        <div class="t">Pusat Sinkronisasi</div>
-        <div class="s">Stasiun Gambut A · <span id="lastSyncStamp">12 menit lalu</span></div>
+        <div class="t">Sync Center</div>
+        <div class="s">Sebangau Peatland Monitoring Station · <span id="lastSyncStamp">12 minutes ago</span></div>
       </div>
-      <a class="avatar" href="profile.html" aria-label="Profil">RA</a>
+      <a class="avatar" href="profile.html" aria-label="Profile">AS</a>
     </header>
 
     <main class="page">
       <div class="banner banner-warning" role="status">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0M2 8.5a15 15 0 0 1 20 0"/><path d="M12 20h.01M3 3l18 18"/></svg>
-        <div><strong>Luring.</strong> Tombol sinkronisasi aktif kembali saat koneksi tersedia. Antrean tetap aman di perangkat.</div>
+        <div><span>Offline.</span> Button sync active again when connection available. Outbox remains safe in device.</div>
       </div>
 
-      <section class="cta-card" aria-label="Sinkronisasi data">
-        <div class="cc-meta">Sinkronisasi terakhir</div>
-        <div class="cc-name">12 menit lalu</div>
-        <div class="cc-sub">3 item belum terkirim. Urutan aman: kirim antrean dulu, lalu tarik perubahan per kategori.</div>
+      <section class="cta-card" aria-label="Sync data">
+        <div class="cc-meta">Last sync</div>
+        <div class="cc-name">12 minutes ago</div>
+        <div class="cc-sub">3 item not yet sent. Urutan safe: kirim outbox dulu, ago tarik perubahan per category.</div>
         <button class="btn btn-block" type="button" data-fake-sync> Sinkronkan Data</button>
       </section>
 
       <h2 class="section-title">Status per Kategori</h2>
-      <section class="card" aria-label="Status kategori sinkronisasi" style="padding:4px 16px">
-        <div class="kv"><span class="k">Stasiun &amp; perangkat</span><span class="v">Tersinkron</span></div>
-        <div class="kv"><span class="k">Readings (raw 30 hari)</span><span class="v">12 menit lalu</span></div>
-        <div class="kv"><span class="k">Agregat harian 31–90 hari</span><span class="v">12 menit lalu</span></div>
-        <div class="kv"><span class="k">Peringatan</span><span class="v">2 terbuka</span></div>
+      <section class="card" aria-label="Status category sync" style="padding:4px 16px">
+        <div class="kv"><span class="k">Station &amp; device</span><span class="v">Tersinkron</span></div>
+        <div class="kv"><span class="k">Readings (raw 30 days)</span><span class="v">12 minutes ago</span></div>
+        <div class="kv"><span class="k">Daily aggregates, days 31-90</span><span class="v">12 minutes ago</span></div>
+        <div class="kv"><span class="k">Alerts</span><span class="v">2 terbuka</span></div>
         <div class="kv"><span class="k">System config</span><span class="v">Tersinkron</span></div>
       </section>
 
       <div class="spread" style="margin-top:24px;margin-bottom:12px">
-        <h2 class="section-title" style="margin:0">Antrean</h2>
-        <span class="badge badge-accent"><span>3 belum terkirim</span></span>
+        <h2 class="section-title" style="margin:0">Outbox</h2>
+        <span class="badge badge-accent"><span>3 not yet sent</span></span>
       </div>
       <div class="list">
         <article class="list-card">
-          <div class="spread"><span class="badge badge-info"><span>Menunggu</span></span><span class="caption">clientItemId ··········a91f</span></div>
-          <div class="list-title" style="margin-top:10px">Penyelesaian alert muka air</div>
-          <div class="caption">Perangkat A2 · dibuat 18 menit lalu · menunggu daring</div>
+          <div class="spread"><span class="badge badge-info"><span>Pending</span></span><span class="caption">clientItemId ··········a91f</span></div>
+          <div class="list-title" style="margin-top:10px">Resolution alert muka air</div>
+          <div class="caption">Device A2 · created 18 minutes ago · waiting online</div>
         </article>
 
         <article class="list-card">
-          <div class="spread"><span class="badge badge-warning"><span>Mencoba Lagi</span></span><span class="caption">Percobaan 3</span></div>
-          <div class="list-title" style="margin-top:10px">Penyelesaian alert baterai rendah</div>
-          <div class="caption">Perangkat A4 · jeda percobaan ulang aktif · tidak boleh digandakan</div>
+          <div class="spread"><span class="badge badge-warning"><span>Retrying</span></span><span class="caption">Percobaan 3</span></div>
+          <div class="list-title" style="margin-top:10px">Resolution alert battery low</div>
+          <div class="caption">Device A4 · retry backoff active · must not be duplicated</div>
           <div class="progress" style="margin-top:12px" aria-hidden="true"><i style="width:66%"></i></div>
         </article>
 
         <article class="list-card">
-          <div class="spread"><span class="badge badge-success"><span>Konflik / Selesai</span></span><span class="caption">Server menang</span></div>
-          <div class="list-title" style="margin-top:10px">Penyelesaian alert kelembaban</div>
-          <div class="caption">Sudah diselesaikan Admin Web. State lokal diperbarui dari server.</div>
+          <div class="spread"><span class="badge badge-success"><span>Conflict / Resolved</span></span><span class="caption">Server wins</span></div>
+          <div class="list-title" style="margin-top:10px">Resolution alert kelembaban</div>
+          <div class="caption">Sudah resolved Admin Web. State local diperbarui from server.</div>
         </article>
 
         <article class="list-card">
           <div class="spread"><span class="badge badge-danger"><span>Gagal Permanen</span></span><span class="caption">Butuh tindakan</span></div>
-          <div class="list-title" style="margin-top:10px">Penyelesaian alert sinyal device</div>
-          <div class="caption">Server menolak payload. Periksa catatan, lalu batalkan bila tidak dapat diperbaiki.</div>
-          <button class="btn btn-danger-soft btn-block" type="button" data-open-overlay="abandonDialog" style="margin-top:14px">Batalkan Item Ini</button>
+          <div class="list-title" style="margin-top:10px">Resolution alert sinyal device</div>
+          <div class="caption">Server menolak payload. Periksa catatan, ago abandon if not can diperbaiki.</div>
+          <button class="btn btn-danger-soft btn-block" type="button" data-open-overlay="abandonDialog" style="margin-top:14px">Abandon This Item</button>
         </article>
       </div>
 
-      <h2 class="section-title">Riwayat Sinkronisasi</h2>
+      <h2 class="section-title">Sync History</h2>
       <div class="list">
         <div class="list-card">
-          <div class="spread"><strong>Sinkronisasi penuh awal</strong><span class="badge badge-success"><span>Berhasil</span></span></div>
-          <div class="caption" style="margin-top:6px">Hari ini · 08.12 · Stasiun, perangkat, pembacaan, agregat, peringatan</div>
+          <div class="spread"><span>Initial full sync</span><span class="badge badge-success"><span>Berhasil</span></span></div>
+          <div class="caption" style="margin-top:6px">Today · 08.12 · Station, devices, readings, aggregates, alerts</div>
         </div>
         <div class="list-card">
-          <div class="spread"><strong>Sinkronisasi bertahap pembacaan</strong><span class="badge badge-info"><span>Berhasil</span></span></div>
-          <div class="caption" style="margin-top:6px">Hari ini · 08.24 · cursor createdAt+id</div>
+          <div class="spread"><span>Delta sync readings</span><span class="badge badge-info"><span>Berhasil</span></span></div>
+          <div class="caption" style="margin-top:6px">Today · 08.24 · cursor createdAt+id</div>
         </div>
         <div class="list-card">
-          <div class="spread"><strong>Kirim antrean penyelesaian</strong><span class="badge badge-warning"><span>Menunggu</span></span></div>
-          <div class="caption" style="margin-top:6px">Perangkat luring · 3 item tetap di SQLite</div>
+          <div class="spread"><span>Kirim outbox resolution</span><span class="badge badge-warning"><span>Pending</span></span></div>
+          <div class="caption" style="margin-top:6px">Device offline · 3 items remain in SQLite</div>
         </div>
       </div>
 
       <div class="banner banner-info" style="margin-top:16px" role="status">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/></svg>
-        <div>Pruning penyimpanan lokal hanya berjalan setelah seluruh kategori berhasil disinkronkan. Antrean tidak pernah dihapus karena umur.</div>
+        <div>Pruning local storage hanya berjalan setelah every category successful disinkronkan. Outbox not pernah deleted karena age.</div>
       </div>
     </main>
 
-    <nav class="bottomnav" aria-label="Navigasi utama">
-      <a href="dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>Beranda</span></a>
-      <a href="monitoring.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg><span>Pemantauan</span></a>
-      <a href="alerts.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17h.01"/></svg><span>Peringatan</span><span class="nav-badge">2</span></a>
-      <a class="on" href="sync.html" aria-current="page"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-14.7 7"/><path d="M3 12a9 9 0 0 1 14.7-7"/><path d="M17 5h1.8V3.2"/><path d="M7 19H5.2v1.8"/></svg><span>Sinkronisasi</span><span class="nav-badge">3</span></a>
+    <nav class="bottomnav" aria-label="Main navigation">
+      <a href="dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>Dashboard</span></a>
+      <a href="monitoring.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg><span>Monitoring</span></a>
+      <a href="alerts.html" aria-label="Alerts, 2 open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17h.01"/></svg><span>Alerts</span><span class="nav-badge">2</span></a>
+      <a class="on" href="sync.html" aria-current="page" aria-label="Sync, 3 items not yet sent"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-14.7 7"/><path d="M3 12a9 9 0 0 1 14.7-7"/><path d="M17 5h1.8V3.2"/><path d="M7 19H5.2v1.8"/></svg><span>Sync</span><span class="nav-badge sync">3</span></a>
     </nav>
 
     <div id="abandonDialog" class="scrim modal-wrap" aria-hidden="true">
       <section class="modal" role="dialog" aria-modal="true" aria-labelledby="abandonTitle">
         <div class="sheet-head" style="margin-bottom:10px">
-          <div><div id="abandonTitle" class="sheet-title">Batalkan item ini?</div><div class="sheet-sub">Penyelesaian alert sinyal device tidak akan dikirim.</div></div>
+          <div><div id="abandonTitle" class="sheet-title">Abandon this item?</div><div class="sheet-sub">Resolution alert sinyal device not akan dikirim.</div></div>
           <button class="icon-btn" type="button" data-close-overlay aria-label="Tutup dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
         </div>
-        <p class="caption">Item gagal permanen dapat dibatalkan agar tidak memblokir sinkronisasi. Tindakan ini hanya untuk item yang tidak dapat diperbaiki.</p>
+        <p class="caption">Item permanently failed can dibatalkan agar not memblokir sync. Tindakan this hanya for item that not can diperbaiki.</p>
         <div class="row" style="margin-top:18px">
-          <button class="btn btn-outline grow" type="button" data-close-overlay>Batal</button>
-          <button class="btn btn-danger-soft grow" type="button" data-close-overlay>Batalkan</button>
+          <button class="btn btn-outline grow" type="button" data-close-overlay>Cancel</button>
+          <button class="btn btn-danger-soft grow" type="button" data-close-overlay>Abandon</button>
         </div>
       </section>
     </div>
