@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Rincian Pemantauan · Nyawit Mobile</title>
+  <title>Monitoring Detail · Nyawit Mobile</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -13,20 +13,20 @@
 <body data-nav="monitoring">
   <div class="phone-shell">
     <header class="appbar">
-      <a class="icon-btn" href="monitoring.html" aria-label="Kembali ke Pemantauan">
+      <a class="icon-btn" href="monitoring.html" aria-label="Back to Monitoring">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
       </a>
       <div class="appbar-title">
-        <div class="t truncate">Perangkat A2 · Kanal</div>
-        <div class="s truncate">Blok B2 · Pintu air kanal</div>
+        <div class="t truncate">Device A2 · Canal</div>
+        <div class="s truncate">Block B2 · Canal gate</div>
       </div>
-      <a class="avatar" href="profile.html" aria-label="Profil">RA</a>
+      <a class="avatar" href="profile.html" aria-label="Profile">AS</a>
     </header>
 
     <main class="page">
       <div class="banner banner-info" role="status">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/></svg>
-        <div>Data dibaca dari SQLite lokal. Bacaan terakhir diterima 18 menit lalu.</div>
+        <div>Data be read from SQLite local. Latest reading received 18 minutes ago.</div>
       </div>
 
       <section class="card" aria-label="Identitas device">
@@ -34,79 +34,79 @@
           <div class="row grow" style="min-width:0">
             <span class="icon-tile tint-danger" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.5 4.2 6 7.3 6 10.6A6 6 0 0 1 6 13.6C6 10.3 8.5 7.2 12 3Z"/></svg></span>
             <div class="grow">
-              <div class="list-title truncate">Perangkat A2 · Kanal</div>
-              <div class="list-sub">Stasiun Gambut A · Blok B2 · Aktif</div>
+              <div class="list-title truncate">Device A2 · Canal</div>
+              <div class="list-sub">Sebangau Peatland Monitoring Station · Block B2 · Active</div>
             </div>
           </div>
-          <span class="badge badge-danger"><span>Tinggi</span></span>
+          <span class="badge badge-danger"><span>High</span></span>
         </div>
-        <div class="kv" style="margin-top:14px"><span class="k">Baterai</span><span class="v">72%</span></div>
-        <div class="kv"><span class="k">Sinyal</span><span class="v">Sedang</span></div>
-        <div class="kv"><span class="k">Pembacaan terakhir</span><span class="v">18 menit lalu</span></div>
+        <div class="kv" style="margin-top:14px"><span class="k">Battery</span><span class="v">72%</span></div>
+        <div class="kv"><span class="k">Signal</span><span class="v">Medium</span></div>
+        <div class="kv"><span class="k">Latest reading</span><span class="v">18 minutes ago</span></div>
       </section>
 
-      <h2 class="section-title">Metrik</h2>
-      <div class="segmented" data-segmented data-label-target="metricLabel" aria-label="Pilih metrik" style="margin-bottom:12px">
-        <button type="button">Lembab</button>
-        <button type="button" class="on" data-value="Tinggi Air">Air</button>
-        <button type="button">Suhu</button>
+      <h2 class="section-title">Metric</h2>
+      <div class="segmented" data-segmented data-label-target="metricLabel" aria-label="Select metric" style="margin-bottom:12px">
+        <button type="button">Moisture</button>
+        <button type="button" class="on" data-value="Water Level">Water</button>
+        <button type="button">Temperature</button>
         <button type="button">pH</button>
       </div>
-      <div class="segmented" data-segmented data-label-target="rangeLabel" aria-label="Pilih rentang waktu" style="margin-bottom:16px">
-        <button type="button">Terkini</button>
+      <div class="segmented" data-segmented data-label-target="rangeLabel" aria-label="Select time range" style="margin-bottom:16px">
+        <button type="button">Latest</button>
         <button type="button" class="on">7H</button>
         <button type="button">30H</button>
         <button type="button">90H</button>
       </div>
 
-      <div class="kpi-grid" aria-label="Nilai metrik terkini">
-        <div class="card"><div class="caption">Tinggi air</div><div class="kpi-value" style="margin-top:6px">88<span class="muted" style="font-size:14px;font-weight:600"> cm</span></div></div>
-        <div class="card"><div class="caption">Kelembaban tanah</div><div class="kpi-value" style="margin-top:6px">79%</div></div>
-        <div class="card"><div class="caption">Suhu tanah</div><div class="kpi-value" style="margin-top:6px">28,4°C</div></div>
-        <div class="card"><div class="caption">pH tanah</div><div class="kpi-value" style="margin-top:6px">4,8</div></div>
+      <div class="kpi-grid" aria-label="Current metric values">
+        <div class="card"><div class="caption">Water level</div><div class="kpi-value" style="margin-top:6px">88<span class="muted" style="font-size:14px;font-weight:400"> cm</span></div></div>
+        <div class="card"><div class="caption">Soil moisture</div><div class="kpi-value" style="margin-top:6px">79%</div></div>
+        <div class="card"><div class="caption">Soil temperature</div><div class="kpi-value" style="margin-top:6px">28,4°C</div></div>
+        <div class="card"><div class="caption">Soil pH</div><div class="kpi-value" style="margin-top:6px">4,8</div></div>
       </div>
 
-      <h2 class="section-title">Grafik <span id="metricLabel">Tinggi Air</span></h2>
-      <section class="card chart-card" aria-label="Grafik tinggi air">
+      <h2 class="section-title">Chart <span id="metricLabel">Water Level</span></h2>
+      <section class="card chart-card" aria-label="Chart water level">
         <div class="chart-head">
           <div>
-            <div class="chart-title" id="rangeLabel">7 hari terakhir</div>
-            <div class="caption">Raw pembacaan · Diperbarui 18 menit lalu</div>
+            <div class="chart-title" id="rangeLabel">last 7 days</div>
+            <div class="caption">Raw readings · Updated 18 minutes ago</div>
           </div>
           <span class="badge badge-info"><span>cm</span></span>
         </div>
-        <svg class="chart-svg" viewBox="0 0 360 230" role="img" aria-label="Grafik tinggi air tujuh hari terakhir naik dari 54 sentimeter ke 88 sentimeter">
+        <svg class="chart-svg" viewBox="0 0 360 230" role="img" aria-label="Water level chart for the last 7 days, rising from 54 cm to 88 cm">
           <defs><linearGradient id="waterFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3D86FE" stop-opacity=".26"/><stop offset="1" stop-color="#3D86FE" stop-opacity=".02"/></linearGradient></defs>
           <g stroke="#E5E5E5" stroke-dasharray="3 3"><path d="M42 24H348"/><path d="M42 74H348"/><path d="M42 124H348"/><path d="M42 174H348"/></g>
           <path d="M42 166 C84 150 112 156 150 132 S224 112 266 88 320 62 348 46 L348 190 L42 190 Z" fill="url(#waterFill)"/>
           <path d="M42 166 C84 150 112 156 150 132 S224 112 266 88 320 62 348 46" fill="none" stroke="#3D86FE" stroke-width="2.5" stroke-linecap="round"/>
           <g fill="#3D86FE"><circle cx="42" cy="166" r="4"/><circle cx="150" cy="132" r="4"/><circle cx="266" cy="88" r="4"/><circle cx="348" cy="46" r="5" fill="#fff" stroke="#3D86FE" stroke-width="2.5"/></g>
-          <g fill="#737373" font-size="11" font-family="Poppins,sans-serif"><text x="42" y="210">Sen</text><text x="132" y="210">Rab</text><text x="222" y="210">Jum</text><text x="318" y="210">Min</text><text x="8" y="52">90</text><text x="8" y="102">75</text><text x="8" y="152">60</text><text x="8" y="192">45</text></g>
+          <g fill="#525252" font-size="12" font-family="Poppins,sans-serif"><text x="42" y="210">Mon</text><text x="132" y="210">Wed</text><text x="222" y="210">Fri</text><text x="318" y="210">Sun</text><text x="8" y="52">90</text><text x="8" y="102">75</text><text x="8" y="152">60</text><text x="8" y="192">45</text></g>
         </svg>
-        <div class="chart-legend"><span class="legend-item"><span class="swatch" style="background:#3D86FE"></span>Tinggi air (cm)</span><span>Terakhir 88 cm</span></div>
-        <div class="caption" style="margin-top:10px">Rentang 90H memakai agregat harian; rentang 7H/30H memakai raw pembacaan dari SQLite.</div>
+        <div class="chart-legend"><span class="legend-item"><span class="swatch" style="background:#3D86FE"></span>Water level (cm)</span><span>Last 88 cm</span></div>
+        <div class="caption" style="margin-top:10px">The 90H range uses daily aggregates; the 7H/30H ranges use raw readings from SQLite.</div>
       </section>
 
-      <h2 class="section-title">Peringatan Aktif</h2>
+      <h2 class="section-title">Active Alerts</h2>
       <div class="list">
         <a class="list-card" href="alert-detail.html">
-          <div class="spread"><span class="badge badge-danger"><span>Peringatan</span><span>Tinggi</span></span><span class="badge badge-danger"><span>Baru</span></span></div>
-          <div class="list-title" style="margin-top:10px">Muka air melewati ambang atas</div>
-          <div class="caption">88 cm · ambang 80 cm · 18 menit lalu</div>
+          <div class="spread"><span class="badge badge-danger"><span>Alert</span><span>High</span></span><span class="badge badge-danger"><span>New</span></span></div>
+          <div class="list-title" style="margin-top:10px">Water level exceeds the upper threshold</div>
+          <div class="caption">88 cm · threshold 80 cm · 18 minutes ago</div>
         </a>
         <div class="empty">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
           <div class="t">Tidak ada alert lain</div>
-          <div class="caption">Perangkat ini hanya memiliki satu alert aktif pada penyimpanan lokal lokal.</div>
+          <div class="caption">Device this hanya memiliki satu alert active on local storage.</div>
         </div>
       </div>
     </main>
 
-    <nav class="bottomnav" aria-label="Navigasi utama">
-      <a href="dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>Beranda</span></a>
-      <a class="on" href="monitoring.html" aria-current="page"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg><span>Pemantauan</span></a>
-      <a href="alerts.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17h.01"/></svg><span>Peringatan</span><span class="nav-badge">2</span></a>
-      <a href="sync.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-14.7 7"/><path d="M3 12a9 9 0 0 1 14.7-7"/><path d="M17 5h1.8V3.2"/><path d="M7 19H5.2v1.8"/></svg><span>Sinkronisasi</span><span class="nav-badge">3</span></a>
+    <nav class="bottomnav" aria-label="Main navigation">
+      <a href="dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>Dashboard</span></a>
+      <a class="on" href="monitoring.html" aria-current="page"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg><span>Monitoring</span></a>
+      <a href="alerts.html" aria-label="Alerts, 2 open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17h.01"/></svg><span>Alerts</span><span class="nav-badge">2</span></a>
+      <a href="sync.html" aria-label="Sync, 3 items not yet sent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-14.7 7"/><path d="M3 12a9 9 0 0 1 14.7-7"/><path d="M17 5h1.8V3.2"/><path d="M7 19H5.2v1.8"/></svg><span>Sync</span><span class="nav-badge sync">3</span></a>
     </nav>
   </div>
 </body>
