@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Peringatan · Nyawit Mobile</title>
+  <title>Alerts · Nyawit Mobile</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -14,112 +14,106 @@
   <div class="phone-shell">
     <header class="appbar">
       <div class="appbar-title">
-        <div class="t">Peringatan</div>
-        <div class="s">Stasiun Gambut A · dari penyimpanan lokal lokal</div>
+        <h1 class="t" style="margin:0">Alerts</h1>
+        <div class="s">Sebangau station · <span class="netpill off"><i></i>Offline · last sync 09:41</span></div>
       </div>
-      <button class="icon-btn" type="button" data-open-overlay="alertFilterSheet" aria-label="Saring peringatan">
+      <button class="icon-btn" type="button" data-open-overlay="alertFilterSheet" aria-label="Filter alerts">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4L3 5Z"/></svg>
+        <span class="filter-dot" data-filter-active-dot hidden></span>
       </button>
-      <a class="avatar" href="profile.html" aria-label="Profil">RA</a>
+      <a class="avatar" href="profile.html" aria-label="Profile">AS</a>
     </header>
 
     <main class="page">
       <div class="searchbar" role="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
-        <input type="search" placeholder="Cari alert, device, atau blok" aria-label="Cari alert, device, atau blok" />
+        <input type="search" data-alert-search placeholder="Search alert, device, or block" aria-label="Search alert, device, or block" />
       </div>
 
-      <div class="chip-row" aria-label="Saring status alert" style="margin-bottom:14px">
-        <button class="chip on" type="button" data-chip-toggle>Semua</button>
-        <button class="chip" type="button" data-chip-toggle>Baru</button>
-        <button class="chip" type="button" data-chip-toggle>Menunggu</button>
-        <button class="chip" type="button" data-chip-toggle>Sedang Dikerjakan</button>
-        <button class="chip" type="button" data-chip-toggle>Selesai</button>
+      <div class="chip-row" role="group" aria-label="Filter alerts by status" style="margin-bottom:16px">
+        <button class="chip on" type="button" data-alert-filter="all" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-alert-filter="new" aria-pressed="false">New</button>
+        <button class="chip" type="button" data-alert-filter="pending" aria-pressed="false">Pending</button>
+        <button class="chip" type="button" data-alert-filter="in-progress" aria-pressed="false">In Progress</button>
+        <button class="chip" type="button" data-alert-filter="resolved" aria-pressed="false">Resolved</button>
       </div>
-
-      <section class="card" aria-label="Ringkasan alert" style="margin-bottom:16px">
-        <div class="spread">
-          <div><div class="kpi-value">2</div><div class="caption">Peringatan terbuka</div></div>
-          <div><div class="kpi-value" style="color:var(--danger-fg)">1</div><div class="caption">Prioritas tinggi</div></div>
-          <div><div class="kpi-value" style="color:var(--accent-fg)">1</div><div class="caption">Menunggu Sinkronisasi</div></div>
-        </div>
-      </section>
 
       <div class="list">
-        <a class="list-card" href="alert-detail.html">
+        <a class="list-card" href="alert-detail.html?alert=water-level" data-alert-priority="high" data-alert-status="new" data-alert-sync="synced">
           <div class="spread">
-            <span class="badge badge-danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17h.01"/></svg><span>Tinggi</span></span>
-            <span class="badge badge-danger"><span>Baru</span></span>
+            <span class="badge badge-danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17h.01"/></svg><span>High</span></span>
+            <span class="badge badge-status"><span class="sdot" style="background:var(--danger-fg)" aria-hidden="true"></span><span>New</span></span>
           </div>
-          <div class="list-title" style="margin-top:10px">Muka air melewati ambang atas</div>
-          <div class="caption">Perangkat A2 · Kanal · 88 cm dari ambang 80 cm</div>
-          <div class="spread" style="margin-top:10px"><span class="micro muted">18 menit lalu</span><span class="dot dot-danger" aria-hidden="true"></span></div>
+          <div class="list-title" style="margin-top:12px">Water level exceeds the upper threshold</div>
+          <div class="caption">Device A2 · Canal · 88 cm · 8 cm above 80 cm threshold</div>
+          <div class="micro muted" style="margin-top:12px">12 minutes ago</div>
         </a>
 
-        <a class="list-card" href="alert-detail.html">
+        <a class="list-card" href="alert-detail.html?alert=battery" data-alert-priority="medium" data-alert-status="resolved" data-alert-sync="pending">
           <div class="spread">
-            <span class="badge badge-warning"><span>Sedang</span></span>
-            <span class="badge badge-accent"><span>Menunggu Sinkronisasi</span></span>
+            <span class="badge badge-warning"><span>Medium</span></span>
+            <span class="badge badge-status"><span class="sdot" style="background:var(--success-fg)" aria-hidden="true"></span><span>Resolved</span></span>
           </div>
-          <div class="list-title" style="margin-top:10px">Baterai device rendah</div>
-          <div class="caption">Perangkat A4 · Selatan · Penyelesaian tersimpan luring</div>
-          <div class="spread" style="margin-top:10px"><span class="micro muted">1 jam lalu</span><span class="badge badge-neutral"><span>Menunggu daring</span></span></div>
+          <div class="list-title" style="margin-top:12px">Low device battery</div>
+          <div class="caption">Device A4 · South · Resolution saved offline</div>
+          <div class="spread" style="margin-top:12px"><span class="micro muted">1 hour ago</span><span class="badge badge-warning"><span>Pending Sync</span></span></div>
         </a>
 
-        <a class="list-card" href="alert-detail.html">
+        <a class="list-card" href="alert-detail.html?alert=signal" data-alert-priority="medium" data-alert-status="pending" data-alert-sync="synced">
           <div class="spread">
-            <span class="badge badge-warning"><span>Sedang</span></span>
-            <span class="badge badge-warning"><span>Menunggu</span></span>
+            <span class="badge badge-warning"><span>Medium</span></span>
+            <span class="badge badge-status"><span class="sdot" style="background:var(--warning-fg)" aria-hidden="true"></span><span>Pending</span></span>
           </div>
-          <div class="list-title" style="margin-top:10px">Sinyal device melemah</div>
-          <div class="caption">Perangkat A4 · Selatan · RSSI rendah</div>
-          <div class="spread" style="margin-top:10px"><span class="micro muted">2 jam lalu</span><span class="dot dot-warning" aria-hidden="true"></span></div>
+          <div class="list-title" style="margin-top:12px">Device signal weakening</div>
+          <div class="caption">Device A4 · South · RSSI low</div>
+          <div class="micro muted" style="margin-top:12px">2 hours ago</div>
         </a>
 
-        <a class="list-card" href="alert-detail.html">
+        <a class="list-card" href="alert-detail.html?alert=moisture" data-alert-priority="low" data-alert-status="resolved" data-alert-sync="synced">
           <div class="spread">
-            <span class="badge badge-success"><span>Rendah</span></span>
-            <span class="badge badge-success"><span>Selesai</span></span>
+            <span class="badge badge-success"><span>Low</span></span>
+            <span class="badge badge-status"><span class="sdot" style="background:var(--success-fg)" aria-hidden="true"></span><span>Resolved</span></span>
           </div>
-          <div class="list-title" style="margin-top:10px">Kelembaban tanah kembali normal</div>
-          <div class="caption">Perangkat A1 · Utara · Sudah diselesaikan dari web</div>
-          <div class="spread" style="margin-top:10px"><span class="micro muted">Kemarin</span><span class="dot dot-success" aria-hidden="true"></span></div>
+          <div class="list-title" style="margin-top:12px">Soil moisture back to normal</div>
+          <div class="caption">Device A1 · North · Already resolved from the web</div>
+          <div class="micro muted" style="margin-top:12px">Yesterday</div>
         </a>
       </div>
 
-      <div class="empty" style="margin-top:16px">
+      <div id="alertFilterEmpty" class="empty" style="margin-top:16px" hidden>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-        <div class="t">Tidak ada alert lain pada filter ini</div>
-        <div class="caption">Peringatan aktif tetap disimpan lokal meskipun melewati 90 hari.</div>
+        <div class="t">No alerts match this filter</div>
+        <div class="caption">Try a different search or filter. Active alerts remain stored locally even after 90 days.</div>
+        <button class="btn btn-outline" type="button" data-alert-filter-reset style="margin-top:16px">Clear filters</button>
       </div>
     </main>
 
-    <nav class="bottomnav" aria-label="Navigasi utama">
-      <a href="dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>Beranda</span></a>
-      <a href="monitoring.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg><span>Pemantauan</span></a>
-      <a class="on" href="alerts.html" aria-current="page"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17h.01"/></svg><span>Peringatan</span><span class="nav-badge">2</span></a>
-      <a href="sync.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-14.7 7"/><path d="M3 12a9 9 0 0 1 14.7-7"/><path d="M17 5h1.8V3.2"/><path d="M7 19H5.2v1.8"/></svg><span>Sinkronisasi</span><span class="nav-badge">3</span></a>
+    <nav class="bottomnav" aria-label="Main navigation">
+      <a href="dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>Dashboard</span></a>
+      <a href="monitoring.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg><span>Monitoring</span></a>
+      <a class="on" href="alerts.html" aria-current="page" aria-label="Alerts, 2 open"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17h.01"/></svg><span>Alerts</span><span class="nav-badge">2</span></a>
+      <a href="sync.html" aria-label="Sync, 3 items not yet sent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-14.7 7"/><path d="M3 12a9 9 0 0 1 14.7-7"/><path d="M17 5h1.8V3.2"/><path d="M7 19H5.2v1.8"/></svg><span>Sync</span><span class="nav-badge sync">3</span></a>
     </nav>
 
     <div id="alertFilterSheet" class="scrim" aria-hidden="true">
       <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="filterTitle">
         <div class="sheet-grip" aria-hidden="true"></div>
         <div class="sheet-head">
-          <div><div id="filterTitle" class="sheet-title">Saring Peringatan</div><div class="sheet-sub">Terapkan perubahan atau reset pilihan.</div></div>
-          <button class="icon-btn" type="button" data-close-overlay aria-label="Tutup filter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+          <div><div id="filterTitle" class="sheet-title">Filter Alerts</div><div class="sheet-sub">Apply changes or reset your selection.</div></div>
+          <button class="icon-btn" type="button" data-close-overlay aria-label="Close filter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
         </div>
-        <h3 class="section-title" style="margin-top:0">Status</h3>
-        <label class="checkrow"><input type="checkbox" checked /> Baru</label>
-        <label class="checkrow"><input type="checkbox" /> Menunggu</label>
-        <label class="checkrow"><input type="checkbox" /> Sedang Dikerjakan</label>
-        <label class="checkrow"><input type="checkbox" /> Selesai</label>
-        <h3 class="section-title">Prioritas</h3>
-        <label class="checkrow"><input type="checkbox" checked /> Tinggi</label>
-        <label class="checkrow"><input type="checkbox" /> Sedang</label>
-        <label class="checkrow"><input type="checkbox" /> Rendah</label>
-        <div class="row" style="margin-top:18px">
-          <button class="btn btn-ghost grow" type="button" data-close-overlay>Reset</button>
-          <button class="btn btn-brand grow" type="button" data-close-overlay>Terapkan</button>
+        <h2 class="section-title" style="margin-top:0">Status</h2>
+        <label class="checkrow"><input type="checkbox" data-filter-status="new" /> New</label>
+        <label class="checkrow"><input type="checkbox" data-filter-status="pending" /> Pending</label>
+        <label class="checkrow"><input type="checkbox" data-filter-status="in-progress" /> In Progress</label>
+        <label class="checkrow"><input type="checkbox" data-filter-status="resolved" /> Resolved</label>
+        <h2 class="section-title">Priority</h2>
+        <label class="checkrow"><input type="checkbox" data-filter-priority="high" /> High</label>
+        <label class="checkrow"><input type="checkbox" data-filter-priority="medium" /> Medium</label>
+        <label class="checkrow"><input type="checkbox" data-filter-priority="low" /> Low</label>
+        <div class="row" style="margin-top:20px">
+          <button class="btn btn-ghost grow" type="button" id="alertFilterReset">Reset</button>
+          <button class="btn btn-brand grow" type="button" id="alertFilterApply" data-autofocus>Apply</button>
         </div>
       </section>
     </div>
