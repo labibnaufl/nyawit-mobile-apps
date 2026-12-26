@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Pemantauan · Nyawit Mobile</title>
+  <title>Monitoring · Nyawit Mobile</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -14,28 +14,28 @@
   <div class="phone-shell">
     <header class="appbar">
       <div class="appbar-title">
-        <div class="t">Pemantauan</div>
-        <div class="s">Stasiun Gambut A · 5 device</div>
+        <div class="t">Monitoring</div>
+        <div class="s">Sebangau Peatland Monitoring Station · 5 devices</div>
       </div>
-      <a class="avatar" href="profile.html" aria-label="Profil">RA</a>
+      <a class="avatar" href="profile.html" aria-label="Profile">AS</a>
     </header>
 
     <main class="page">
       <div class="banner banner-warning" role="status">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0M2 8.5a15 15 0 0 1 20 0"/><path d="M12 20h.01M3 3l18 18"/></svg>
-        <div><strong>Mode Luring.</strong> Menampilkan penyimpanan SQLite lokal terakhir, diperbarui 12 menit lalu.</div>
+        <div><span>Offline Mode.</span> Menampilkan local SQLite storage last, diperbarui 12 minutes ago.</div>
       </div>
 
       <div class="searchbar" role="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
-        <input type="search" placeholder="Cari device atau blok" aria-label="Cari device atau blok" />
+        <input type="search" placeholder="Search device or block" aria-label="Search device or block" />
       </div>
 
-      <div class="chip-row" aria-label="Saring device" style="margin-bottom:16px">
-        <button class="chip on" type="button" data-chip-toggle>Semua</button>
-        <button class="chip" type="button" data-chip-toggle>Aktif</button>
-        <button class="chip" type="button" data-chip-toggle>Peringatan</button>
-        <button class="chip" type="button" data-chip-toggle>Luring</button>
+      <div class="chip-row" aria-label="Filter device" style="margin-bottom:16px">
+        <button class="chip on" type="button" data-chip-toggle>All</button>
+        <button class="chip" type="button" data-chip-toggle>Active</button>
+        <button class="chip" type="button" data-chip-toggle>Alerts</button>
+        <button class="chip" type="button" data-chip-toggle>Offline</button>
       </div>
 
       <div class="list">
@@ -44,17 +44,17 @@
             <div class="row grow" style="min-width:0">
               <span class="icon-tile tint-success" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg></span>
               <div class="grow">
-                <div class="list-title truncate">Perangkat A1 · Utara</div>
-                <div class="list-sub truncate">Blok A1 · Kanal primer</div>
+                <div class="list-title truncate">Device A1 · North</div>
+                <div class="list-sub truncate">Block A1 · Primary canal</div>
               </div>
             </div>
             <span class="badge badge-success"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Normal</span></span>
           </div>
-          <div class="kv" style="margin-top:12px"><span class="k">Kelembaban tanah</span><span class="v">71%</span></div>
-          <div class="kv"><span class="k">Tinggi air</span><span class="v">42 cm</span></div>
+          <div class="kv" style="margin-top:12px"><span class="k">Soil moisture</span><span class="v">71%</span></div>
+          <div class="kv"><span class="k">Water level</span><span class="v">42 cm</span></div>
           <div class="spread" style="margin-top:12px">
-            <span class="caption">12 menit lalu · Baterai 86%</span>
-            <span class="caption" style="font-weight:600;color:var(--brand-pressed)">Lihat detail</span>
+            <span class="caption">12 minutes ago · Battery 86%</span>
+            <span class="caption" style="font-weight:400;color:var(--brand-pressed)">View details</span>
           </div>
         </a>
 
@@ -63,18 +63,18 @@
             <div class="row grow" style="min-width:0">
               <span class="icon-tile tint-danger" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.5 4.2 6 7.3 6 10.6A6 6 0 0 1 6 13.6C6 10.3 8.5 7.2 12 3Z"/></svg></span>
               <div class="grow">
-                <div class="list-title truncate">Perangkat A2 · Kanal</div>
-                <div class="list-sub truncate">Blok B2 · Pintu air kanal</div>
+                <div class="list-title truncate">Device A2 · Canal</div>
+                <div class="list-sub truncate">Block B2 · Canal gate</div>
               </div>
             </div>
-            <span class="badge badge-danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17h.01"/></svg><span>Tinggi</span></span>
+            <span class="badge badge-danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17h.01"/></svg><span>High</span></span>
           </div>
-          <div class="kv" style="margin-top:12px"><span class="k">Tinggi air</span><span class="v">88 cm</span></div>
-          <div class="kv"><span class="k">Kelembaban tanah</span><span class="v">79%</span></div>
+          <div class="kv" style="margin-top:12px"><span class="k">Water level</span><span class="v">88 cm</span></div>
+          <div class="kv"><span class="k">Soil moisture</span><span class="v">79%</span></div>
           <div class="divider" style="margin:12px 0"></div>
           <div class="spread">
-            <span class="micro muted">Muka air melewati ambang atas</span>
-            <span class="caption">18 menit lalu</span>
+            <span class="micro muted">Water level exceeds the upper threshold</span>
+            <span class="caption">18 minutes ago</span>
           </div>
         </a>
 
@@ -83,15 +83,15 @@
             <div class="row grow" style="min-width:0">
               <span class="icon-tile tint-info" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"/></svg></span>
               <div class="grow">
-                <div class="list-title truncate">Perangkat A3 · Timur</div>
-                <div class="list-sub truncate">Blok C3 · Area restorasi</div>
+                <div class="list-title truncate">Device A3 · East</div>
+                <div class="list-sub truncate">Block C3 · Restoration area</div>
               </div>
             </div>
-            <span class="badge badge-success"><span>Aktif</span></span>
+            <span class="badge badge-success"><span>Active</span></span>
           </div>
-          <div class="kv" style="margin-top:12px"><span class="k">Suhu tanah</span><span class="v">28,4 °C</span></div>
-          <div class="kv"><span class="k">Curah hujan</span><span class="v">6 mm</span></div>
-          <div class="spread" style="margin-top:12px"><span class="caption">24 menit lalu · Baterai 64%</span><span class="caption" style="font-weight:600;color:var(--brand-pressed)">Lihat detail</span></div>
+          <div class="kv" style="margin-top:12px"><span class="k">Soil temperature</span><span class="v">28,4 °C</span></div>
+          <div class="kv"><span class="k">Rainfall</span><span class="v">6 mm</span></div>
+          <div class="spread" style="margin-top:12px"><span class="caption">24 minutes ago · Battery 64%</span><span class="caption" style="font-weight:400;color:var(--brand-pressed)">View details</span></div>
         </a>
 
         <a class="list-card" href="monitoring-detail.html">
@@ -99,15 +99,15 @@
             <div class="row grow" style="min-width:0">
               <span class="icon-tile tint-warning" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="16" height="8" rx="2"/><path d="M22 11v2M6 11v2"/></svg></span>
               <div class="grow">
-                <div class="list-title truncate">Perangkat A4 · Selatan</div>
-                <div class="list-sub truncate">Blok D4 · Tepi hutan</div>
+                <div class="list-title truncate">Device A4 · South</div>
+                <div class="list-sub truncate">Block D4 · Forest edge</div>
               </div>
             </div>
-            <span class="badge badge-warning"><span>Sedang</span></span>
+            <span class="badge badge-warning"><span>Medium</span></span>
           </div>
-          <div class="kv" style="margin-top:12px"><span class="k">Baterai</span><span class="v">18%</span></div>
-          <div class="kv"><span class="k">Sinyal</span><span class="v">Lemah</span></div>
-          <div class="spread" style="margin-top:12px"><span class="caption">1 jam lalu</span><span class="caption" style="font-weight:600;color:var(--brand-pressed)">Lihat detail</span></div>
+          <div class="kv" style="margin-top:12px"><span class="k">Battery</span><span class="v">18%</span></div>
+          <div class="kv"><span class="k">Signal</span><span class="v">Weak</span></div>
+          <div class="spread" style="margin-top:12px"><span class="caption">1 hour ago</span><span class="caption" style="font-weight:400;color:var(--brand-pressed)">View details</span></div>
         </a>
 
         <div class="list-card" aria-disabled="true">
@@ -115,22 +115,22 @@
             <div class="row grow" style="min-width:0">
               <span class="icon-tile tint-muted" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0M2 8.5a15 15 0 0 1 20 0"/><path d="M12 20h.01M3 3l18 18"/></svg></span>
               <div class="grow">
-                <div class="list-title truncate">Perangkat A5 · Barat</div>
-                <div class="list-sub truncate">Blok E5 · Jaringan terakhir gagal</div>
+                <div class="list-title truncate">Device A5 · West</div>
+                <div class="list-sub truncate">Block E5 · Last network failure</div>
               </div>
             </div>
-            <span class="badge badge-danger"><span>Mati</span></span>
+            <span class="badge badge-danger"><span>Dead</span></span>
           </div>
-          <div class="caption" style="margin-top:12px">Tidak ada bacaan baru sejak 6 jam lalu. Data terakhir tetap tersedia dari penyimpanan lokal.</div>
+          <div class="caption" style="margin-top:12px">No new readings since 6 hours ago. Latest data remains available from local storage.</div>
         </div>
       </div>
     </main>
 
-    <nav class="bottomnav" aria-label="Navigasi utama">
-      <a href="dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>Beranda</span></a>
-      <a class="on" href="monitoring.html" aria-current="page"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg><span>Pemantauan</span></a>
-      <a href="alerts.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17h.01"/></svg><span>Peringatan</span><span class="nav-badge">2</span></a>
-      <a href="sync.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-14.7 7"/><path d="M3 12a9 9 0 0 1 14.7-7"/><path d="M17 5h1.8V3.2"/><path d="M7 19H5.2v1.8"/></svg><span>Sinkronisasi</span><span class="nav-badge">3</span></a>
+    <nav class="bottomnav" aria-label="Main navigation">
+      <a href="dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>Dashboard</span></a>
+      <a class="on" href="monitoring.html" aria-current="page"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg><span>Monitoring</span></a>
+      <a href="alerts.html" aria-label="Alerts, 2 open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17h.01"/></svg><span>Alerts</span><span class="nav-badge">2</span></a>
+      <a href="sync.html" aria-label="Sync, 3 items not yet sent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-14.7 7"/><path d="M3 12a9 9 0 0 1 14.7-7"/><path d="M17 5h1.8V3.2"/><path d="M7 19H5.2v1.8"/></svg><span>Sync</span><span class="nav-badge sync">3</span></a>
     </nav>
   </div>
 </body>
