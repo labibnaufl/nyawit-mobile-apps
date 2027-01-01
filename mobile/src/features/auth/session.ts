@@ -6,6 +6,7 @@ import {
   getStoredToken,
   login as apiLogin,
   storeToken,
+  type AuthUser,
   type LoginResponse,
 } from "@/services/apiClient";
 
@@ -42,4 +43,23 @@ export async function logout(): Promise<void> {
 
 export async function hasSession(): Promise<boolean> {
   return (await getStoredToken()) !== null;
+}
+
+/** Reads the user profile saved during login (used for local cache ownership). */
+export async function getStoredUser(): Promise<AuthUser | null> {
+  const raw = await SecureStore.getItemAsync(USER_KEY);
+  if (!raw) return null;
+  try {
+    const parsed = JSON.parse(raw) as Partial<AuthUser> | null;
+    if (
+      !parsed ||
+      typeof parsed.id !== "string" ||
+      typeof parsed.stationId !== "string"
+    ) {
+      return null;
+    }
+    return parsed as AuthUser;
+  } catch {
+    return null;
+  }
 }
