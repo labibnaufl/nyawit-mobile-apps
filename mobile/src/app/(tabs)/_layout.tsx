@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+import { AppState } from "react-native";
 import { Tabs } from "expo-router";
 import type { ColorValue } from "react-native";
 import {
@@ -7,6 +9,8 @@ import {
   Pulse,
   User,
 } from "phosphor-react-native";
+import { hasSession } from "@/features/auth/session";
+import { hydrateSyncStatus, syncAll } from "@/services/syncService";
 import { colors, fontFamily } from "@/theme/tokens";
 
 function tabIcon(Icon: typeof House) {
@@ -23,6 +27,27 @@ function tabIcon(Icon: typeof House) {
 }
 
 export default function TabsLayout() {
+  useEffect(() => {
+    let cancelled = false;
+
+    async function triggerSync() {
+      if (cancelled) return;
+      if (!(await hasSession())) return;
+      void hydrateSyncStatus();
+      void syncAll();
+    }
+
+    void triggerSync();
+    const subscription = AppState.addEventListener("change", (nextState) => {
+      if (nextState === "active") void triggerSync();
+    });
+
+    return () => {
+      cancelled = true;
+      subscription.remove();
+    };
+  }, []);
+
   return (
     <Tabs
       screenOptions={{
